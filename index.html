@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BiscuitBloxAI | Biscuit Production</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: #090b13;
+      color: #f5f5ff;
+      font-family: Arial, sans-serif;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      width: 500px;
+      height: 500px;
+      background: #7046ff;
+      filter: blur(170px);
+      opacity: .22;
+      top: -180px;
+      left: 25%;
+      z-index: -1;
+      animation: glow 7s infinite alternate;
+    }
+    @keyframes glow {
+      to { transform: translate(180px, 120px) scale(1.3); }
+    }
+    header {
+      height: 75px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 7%;
+      border-bottom: 1px solid #ffffff12;
+      background: #090b13bb;
+    }
+    .logo { font-size: 22px; font-weight: 800; }
+    .logo span { color: #9875ff; }
+    .status { color: #aaa9bd; font-size: 13px; }
+    .hero {
+      min-height: calc(100vh - 75px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 20px;
+    }
+    .content { max-width: 760px; animation: appear 1s ease both; }
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(25px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .tag {
+      display: inline-block;
+      padding: 9px 16px;
+      border: 1px solid #8060ff66;
+      border-radius: 30px;
+      color: #b8a5ff;
+      background: #8060ff13;
+      font-size: 12px;
+      margin-bottom: 28px;
+    }
+    h1 { font-size: clamp(42px, 8vw, 76px); line-height: 1.08; }
+    h1 span {
+      background: linear-gradient(90deg, #a88cff, #5ac9ff);
+      color: transparent;
+      background-clip: text;
+    }
+    .description {
+      color: #aaa9bd;
+      font-size: 16px;
+      line-height: 1.8;
+      max-width: 570px;
+      margin: 24px auto 30px;
+    }
+    button {
+      padding: 15px 28px;
+      border: 0;
+      border-radius: 12px;
+      background: linear-gradient(100deg, #7854ff, #527dff);
+      color: white;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: .25s;
+    }
+    button:hover { transform: translateY(-3px); box-shadow: 0 8px 35px #7654ff66; }
+    .credit { color: #77778b; font-size: 12px; margin-top: 75px; }
+    @media(max-width: 500px) {
+      header { padding: 0 5%; }
+      .status { font-size: 11px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Biscuit<span>BloxAI</span></div>
+    <div class="status">● AI Developer Platform</div>
+  </header>
+
+  <main class="hero">
+    <div class="content">
+      <div class="tag">✦ MADE FOR ROBLOX DEVELOPERS</div>
+      <h1>Build Roblox<br><span>Without Limits.</span></h1>
+      <p class="description">
+        Meet BiscuitBloxAI — your AI-powered Roblox Studio
+        development assistant. Create, build and develop
+        your ideas with AI.
+      </p>
+      <button onclick="alert('BiscuitBloxAI workspace is coming soon!')">
+        Get Started →
+      </button>
+      <div class="credit">Made by Biscuit Production</div>
+    </div>
+  </main>
+</body>
+</html>
