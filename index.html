@@ -2,126 +2,805 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BiscuitBloxAI | Biscuit Production</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      min-height: 100vh;
-      background: #090b13;
-      color: #f5f5ff;
-      font-family: Arial, sans-serif;
-      overflow-x: hidden;
-    }
-    body::before {
-      content: "";
-      position: fixed;
-      width: 500px;
-      height: 500px;
-      background: #7046ff;
-      filter: blur(170px);
-      opacity: .22;
-      top: -180px;
-      left: 25%;
-      z-index: -1;
-      animation: glow 7s infinite alternate;
-    }
-    @keyframes glow {
-      to { transform: translate(180px, 120px) scale(1.3); }
-    }
-    header {
-      height: 75px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 7%;
-      border-bottom: 1px solid #ffffff12;
-      background: #090b13bb;
-    }
-    .logo { font-size: 22px; font-weight: 800; }
-    .logo span { color: #9875ff; }
-    .status { color: #aaa9bd; font-size: 13px; }
-    .hero {
-      min-height: calc(100vh - 75px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 40px 20px;
-    }
-    .content { max-width: 760px; animation: appear 1s ease both; }
-    @keyframes appear {
-      from { opacity: 0; transform: translateY(25px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .tag {
-      display: inline-block;
-      padding: 9px 16px;
-      border: 1px solid #8060ff66;
-      border-radius: 30px;
-      color: #b8a5ff;
-      background: #8060ff13;
-      font-size: 12px;
-      margin-bottom: 28px;
-    }
-    h1 { font-size: clamp(42px, 8vw, 76px); line-height: 1.08; }
-    h1 span {
-      background: linear-gradient(90deg, #a88cff, #5ac9ff);
-      color: transparent;
-      background-clip: text;
-    }
-    .description {
-      color: #aaa9bd;
-      font-size: 16px;
-      line-height: 1.8;
-      max-width: 570px;
-      margin: 24px auto 30px;
-    }
-    button {
-      padding: 15px 28px;
-      border: 0;
-      border-radius: 12px;
-      background: linear-gradient(100deg, #7854ff, #527dff);
-      color: white;
-      font-size: 15px;
-      font-weight: bold;
-      cursor: pointer;
-      transition: .25s;
-    }
-    button:hover { transform: translateY(-3px); box-shadow: 0 8px 35px #7654ff66; }
-    .credit { color: #77778b; font-size: 12px; margin-top: 75px; }
-    @media(max-width: 500px) {
-      header { padding: 0 5%; }
-      .status { font-size: 11px; }
-    }
-  </style>
-</head>
-<body>
-  <header>
-    <div class="logo">Biscuit<span>BloxAI</span></div>
-    <div class="status">● AI Developer Platform</div>
-  </header>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080910">
+<title>BiscuitBloxAI — Biscuit Production</title>
 
-  <main class="hero">
-    <div class="content">
-      <div class="tag">✦ MADE FOR ROBLOX DEVELOPERS</div>
-      <h1>Build Roblox<br><span>Without Limits.</span></h1>
-      <p class="description">
-        Meet BiscuitBloxAI — your AI-powered Roblox Studio
-        development assistant. Create, build and develop
-        your ideas with AI.
-      </p>
-      <button onclick="alert('BiscuitBloxAI workspace is coming soon!')">
-        Get Started →
-      </button>
-      <div class="credit">Made by Biscuit Production</div>
-    </div>
-  </main>
-</body>
-</html>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg:#080910;
+  --panel:#10121e;
+  --panel2:#151827;
+  --purple:#9270ff;
+  --blue:#59baff;
+  --text:#f5f4ff;
+  --muted:#999bb2;
+  --border:#ffffff12;
+}
 
 * {
-  -webkit-user-select: none;
-  user-select: none;
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  -webkit-user-select:none !important;
+  user-select:none !important;
 }
+
+input, textarea, [contenteditable="true"] {
+  -webkit-user-select:text !important;
+  user-select:text !important;
+}
+
+html { scroll-behavior:smooth; }
+
+body {
+  min-height:100vh;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,Arial,sans-serif;
+  overflow-x:hidden;
+}
+
+body::before, body::after {
+  content:"";
+  position:fixed;
+  width:440px;
+  height:440px;
+  border-radius:50%;
+  filter:blur(150px);
+  opacity:.19;
+  pointer-events:none;
+  z-index:-1;
+  animation:floatGlow 12s ease-in-out infinite alternate;
+}
+
+body::before {
+  background:#754cff;
+  top:-180px;
+  left:-130px;
+}
+
+body::after {
+  background:#087dc9;
+  bottom:-200px;
+  right:-140px;
+  animation-delay:-5s;
+}
+
+@keyframes floatGlow {
+  to { transform:translate(130px,100px) scale(1.25); }
+}
+
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(22px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+@keyframes pulse {
+  50% { box-shadow:0 0 28px #9270ff55; }
+}
+
+@keyframes spin {
+  to { transform:rotate(360deg); }
+}
+
+@keyframes shine {
+  from { background-position:0% 50%; }
+  to { background-position:200% 50%; }
+}
+
+@keyframes float {
+  50% { transform:translateY(-10px); }
+}
+
+a { color:inherit; text-decoration:none; }
+
+button {
+  font:inherit;
+  color:inherit;
+  cursor:pointer;
+}
+
+.topbar {
+  height:76px;
+  padding:0 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--border);
+  background:#090a12bb;
+  backdrop-filter:blur(20px);
+  position:sticky;
+  top:0;
+  z-index:20;
+}
+
+.logo {
+  font-size:21px;
+  font-weight:900;
+  letter-spacing:-1px;
+}
+
+.logo span {
+  background:linear-gradient(90deg,#aa91ff,#55caff,#aa91ff);
+  background-size:200%;
+  color:transparent;
+  background-clip:text;
+  animation:shine 4s linear infinite;
+}
+
+.nav {
+  display:flex;
+  align-items:center;
+  gap:25px;
+}
+
+.nav a {
+  font-size:13px;
+  color:var(--muted);
+  transition:.25s;
+}
+
+.nav a:hover { color:white; }
+
+.btn {
+  border:1px solid var(--border);
+  padding:11px 17px;
+  border-radius:11px;
+  background:#ffffff08;
+  transition:.25s;
+  font-size:13px;
+  font-weight:700;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+}
+
+.btn:hover {
+  transform:translateY(-3px);
+  border-color:#9270ff88;
+  background:#9270ff18;
+  box-shadow:0 8px 25px #9270ff20;
+}
+
+.primary {
+  border:0;
+  background:linear-gradient(110deg,#8058ff,#536dff,#8058ff);
+  background-size:200%;
+  animation:shine 5s linear infinite;
+  box-shadow:0 5px 25px #8058ff35;
+}
+
+.primary:hover {
+  box-shadow:0 8px 35px #8058ff70;
+}
+
+.container {
+  width:min(1120px,90%);
+  margin:auto;
+}
+
+.hero {
+  min-height:690px;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  padding:90px 20px 80px;
+}
+
+.hero-content {
+  max-width:800px;
+  animation:fadeUp 1s ease both;
+}
+
+.tag {
+  display:inline-flex;
+  padding:9px 16px;
+  border:1px solid #9270ff55;
+  border-radius:30px;
+  color:#c5b6ff;
+  background:#9270ff12;
+  font-size:12px;
+  margin-bottom:28px;
+  animation:pulse 4s infinite;
+}
+
+h1 {
+  font-size:clamp(43px,8vw,82px);
+  line-height:1.08;
+  letter-spacing:-4px;
+  font-weight:900;
+}
+
+.gradient-text {
+  background:linear-gradient(100deg,#aa91ff,#64caff,#aa91ff);
+  background-size:200%;
+  color:transparent;
+  background-clip:text;
+  animation:shine 5s linear infinite;
+}
+
+.hero p {
+  max-width:600px;
+  margin:25px auto 30px;
+  color:var(--muted);
+  font-size:16px;
+  line-height:1.9;
+}
+
+.actions {
+  display:flex;
+  gap:13px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+
+.big-btn {
+  padding:15px 23px;
+  font-size:14px;
+  border-radius:13px;
+}
+
+.preview {
+  margin:65px auto 0;
+  width:min(680px,100%);
+  padding:20px;
+  border:1px solid #ffffff20;
+  background:linear-gradient(140deg,#17192a,#0e101a);
+  border-radius:20px;
+  box-shadow:0 25px 100px #0009;
+  animation:float 5s ease-in-out infinite;
+  text-align:left;
+}
+
+.preview-top {
+  display:flex;
+  gap:7px;
+  margin-bottom:20px;
+}
+
+.dot {
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:#9270ff;
+}
+
+.preview-line {
+  height:10px;
+  width:75%;
+  background:#ffffff12;
+  border-radius:20px;
+  margin:12px 0;
+}
+
+.preview-line.short { width:45%; }
+
+.section {
+  padding:90px 0;
+  border-top:1px solid var(--border);
+}
+
+.section-heading {
+  text-align:center;
+  margin-bottom:45px;
+}
+
+.section-heading h2 {
+  font-size:clamp(28px,5vw,43px);
+  letter-spacing:-1.5px;
+  margin-bottom:14px;
+}
+
+.section-heading p {
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.8;
+}
+
+.cards {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+
+.card {
+  background:linear-gradient(145deg,#151827aa,#10121dcc);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:26px;
+  transition:.3s;
+  animation:fadeUp .7s ease both;
+}
+
+.card:hover {
+  transform:translateY(-7px);
+  border-color:#9270ff66;
+  box-shadow:0 15px 45px #0005;
+}
+
+.card-icon {
+  font-size:26px;
+  margin-bottom:20px;
+}
+
+.card h3 { font-size:17px; margin-bottom:11px; }
+
+.card p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8;
+}
+
+.about-box {
+  padding:38px;
+  border:1px solid var(--border);
+  border-radius:22px;
+  background:linear-gradient(130deg,#17152a,#101522);
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:35px;
+  align-items:center;
+}
+
+.about-box h2 {
+  font-size:34px;
+  margin-bottom:17px;
+}
+
+.about-box p {
+  color:var(--muted);
+  line-height:1.9;
+  font-size:14px;
+}
+
+.about-visual {
+  border:1px solid #9270ff44;
+  background:#9270ff0b;
+  border-radius:18px;
+  min-height:210px;
+  display:grid;
+  place-items:center;
+  font-size:65px;
+  animation:float 5s infinite;
+}
+
+.cta {
+  text-align:center;
+  padding:70px 20px;
+  border:1px solid #9270ff44;
+  border-radius:22px;
+  background:linear-gradient(120deg,#20183d,#11182a);
+}
+
+.cta h2 { font-size:32px; margin-bottom:15px; }
+
+.cta p {
+  color:var(--muted);
+  margin-bottom:25px;
+  line-height:1.8;
+}
+
+footer {
+  border-top:1px solid var(--border);
+  padding:30px 7%;
+  color:var(--muted);
+  font-size:12px;
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:15px;
+}
+
+/* Workspace pages */
+
+.workspace {
+  min-height:calc(100vh - 76px);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:45px 20px;
+  animation:fadeUp .6s ease both;
+}
+
+.workspace h1 {
+  font-size:clamp(32px,6vw,55px);
+  letter-spacing:-2px;
+  text-align:center;
+}
+
+.workspace > p {
+  color:var(--muted);
+  margin:17px 0 30px;
+  text-align:center;
+  line-height:1.8;
+}
+
+.form-box {
+  width:min(410px,100%);
+  padding:30px;
+  border:1px solid var(--border);
+  background:#121522dd;
+  border-radius:20px;
+  box-shadow:0 20px 70px #0005;
+}
+
+.form-box h2 { margin-bottom:8px; }
+
+.form-box .sub {
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:25px;
+}
+
+.form-box label {
+  display:block;
+  font-size:12px;
+  margin:17px 0 8px;
+  color:#c6c4d8;
+}
+
+.form-box input, .chat-input {
+  width:100%;
+  padding:14px;
+  border-radius:11px;
+  background:#090b14;
+  border:1px solid #ffffff20;
+  color:white;
+  outline:none;
+  font:inherit;
+  font-size:13px;
+  transition:.2s;
+}
+
+.form-box input:focus, .chat-input:focus {
+  border-color:var(--purple);
+  box-shadow:0 0 0 3px #9270ff18;
+}
+
+.form-box button { width:100%; margin-top:22px; }
+
+.form-box .switch {
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  margin-top:20px;
+}
+
+.switch a { color:#b8a3ff; }
+
+.chat-box {
+  width:min(800px,100%);
+  border:1px solid var(--border);
+  border-radius:20px;
+  background:#111421dd;
+  padding:25px;
+}
+
+.chat-messages {
+  min-height:230px;
+  max-height:390px;
+  overflow:auto;
+  margin-bottom:20px;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  scrollbar-width:thin;
+  scrollbar-color:#7654bb transparent;
+}
+
+.message {
+  max-width:85%;
+  padding:13px 16px;
+  background:#202338;
+  border:1px solid var(--border);
+  border-radius:14px;
+  font-size:13px;
+  line-height:1.7;
+  animation:fadeUp .3s ease;
+  user-select:text !important;
+  -webkit-user-select:text !important;
+}
+
+.message.user {
+  align-self:flex-end;
+  background:#443276;
+}
+
+.composer {
+  display:flex;
+  gap:10px;
+}
+
+.composer input { flex:1; min-width:0; }
+
+.composer button { padding:0 20px; }
+
+.back-link {
+  color:#b8a3ff;
+  font-size:13px;
+  margin-top:22px;
+}
+
+.notice {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.7;
+  text-align:center;
+  margin-top:18px;
+}
+
+@media(max-width:750px) {
+  .topbar { padding:0 5%; height:68px; }
+  .nav { gap:12px; }
+  .nav a { font-size:11px; }
+  .nav .btn { padding:9px; }
+  .cards { grid-template-columns:1fr; }
+  .about-box { grid-template-columns:1fr; padding:25px; }
+  .about-visual { min-height:150px; }
+  .hero { min-height:620px; }
+  h1 { letter-spacing:-2px; }
+  footer { flex-direction:column; text-align:center; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:.01ms !important;
+    transition-duration:.01ms !important;
+    scroll-behavior:auto !important;
+  }
+}
+</style>
+</head>
+
+<body>
+<div id="app"></div>
+
+<script>
+const BASE = "/BiscuitBloxAI";
+const app = document.getElementById("app");
+
+function go(path) {
+  history.pushState({}, "", BASE + path);
+  render();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function header() {
+  return `
+  <header class="topbar">
+    <a class="logo" href="${BASE}/" onclick="event.preventDefault();go('/')">
+      Biscuit<span>BloxAI</span>
+    </a>
+    <nav class="nav">
+      <a href="${BASE}/" onclick="event.preventDefault();go('/')">Home</a>
+      <a href="${BASE}/newchat" onclick="event.preventDefault();go('/newchat')">New Chat</a>
+      <a class="btn" href="${BASE}/login" onclick="event.preventDefault();go('/login')">Login</a>
+      <a class="btn primary" href="${BASE}/signup" onclick="event.preventDefault();go('/signup')">Sign Up</a>
+    </nav>
+  </header>`;
+}
+
+function footer() {
+  return `
+  <footer>
+    <div>© 2026 Biscuit Production. All rights reserved.</div>
+    <div>BiscuitBloxAI · Made by Biscuit Production</div>
+  </footer>`;
+}
+
+function home() {
+  return `
+  ${header()}
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <div class="tag">✦ AI-POWERED ROBLOX DEVELOPMENT</div>
+        <h1>Build Roblox<br><span class="gradient-text">Without Limits.</span></h1>
+        <p>
+          Meet BiscuitBloxAI — your future AI-powered Roblox Studio
+          development assistant. Bring your ideas to life with
+          intelligent tools, creative workflows and AI.
+        </p>
+        <div class="actions">
+          <button class="btn primary big-btn" onclick="go('/newchat')">✦ Start Creating →</button>
+          <button class="btn big-btn" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">Explore BiscuitBloxAI ↓</button>
+        </div>
+
+        <div class="preview">
+          <div class="preview-top">
+            <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+          </div>
+          <div style="color:#b9a5ff;font-size:12px;margin-bottom:18px">✦ BiscuitBloxAI Workspace Preview</div>
+          <div class="preview-line"></div>
+          <div class="preview-line short"></div>
+          <div style="height:55px"></div>
+          <div class="preview-line"></div>
+          <div class="preview-line short"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Powerful <span class="gradient-text">Possibilities.</span></h2>
+          <p>Everything we are building to make Roblox development easier.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="card-icon">🧠</div>
+            <h3>AI Assistant</h3>
+            <p>Get AI-powered guidance and help while developing your Roblox experiences.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">⌨️</div>
+            <h3>Script Development</h3>
+            <p>Create, understand and improve Roblox Lua scripts with AI assistance.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">🎨</div>
+            <h3>UI Creation</h3>
+            <p>Explore ideas for attractive interfaces and interactive Roblox UI.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">🛠️</div>
+            <h3>Studio Tools</h3>
+            <p>Our future Studio plugin will connect AI with Roblox Studio workflows.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">🐞</div>
+            <h3>Error Assistance</h3>
+            <p>Understand errors and get help finding possible solutions.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">⚡</div>
+            <h3>Creative Workflow</h3>
+            <p>Turn development ideas into organized steps and practical plans.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="about-box">
+          <div>
+            <div class="tag">ABOUT THE PROJECT</div>
+            <h2>More About <span class="gradient-text">BiscuitBloxAI</span></h2>
+            <p>
+              BiscuitBloxAI is an AI development project by Biscuit Production.
+              Our goal is to create an intelligent assistant for Roblox developers.
+              We are building the web experience first, then the AI backend,
+              followed by a Roblox Studio plugin.
+              <br><br>
+              The long-term vision is to help developers work with scripts,
+              interfaces, Studio tools, properties and development errors
+              through an AI-powered workflow.
+            </p>
+          </div>
+          <div class="about-visual">🍪</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta">
+          <h2>Ready to <span class="gradient-text">Create?</span></h2>
+          <p>Your Roblox development journey starts here.</p>
+          <button class="btn primary big-btn" onclick="go('/newchat')">Open New Chat →</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  ${footer()}`;
+}
+
+function newChat() {
+  return `
+  ${header()}
+  <main class="workspace">
+    <div class="tag">✦ BISCUITBLOXAI WORKSPACE</div>
+    <h1>What are we <span class="gradient-text">building?</span></h1>
+    <p>Start a conversation about your Roblox development ideas.</p>
+    <div class="chat-box">
+      <div class="chat-messages" id="messages">
+        <div class="message">Hello! I'm the BiscuitBloxAI workspace preview. What would you like to create?</div>
+      </div>
+      <form class="composer" onsubmit="sendMessage(event)">
+        <input class="chat-input" id="chatInput" placeholder="Describe your Roblox idea..." autocomplete="off">
+        <button class="btn primary" type="submit">Send ↑</button>
+      </form>
+      <div class="notice">Preview interface only. AI responses and chat saving will be connected later.</div>
+    </div>
+    <a class="back-link" href="${BASE}/" onclick="event.preventDefault();go('/')">← Back to Home</a>
+  </main>
+  ${footer()}`;
+}
+
+function authPage(signup) {
+  return `
+  ${header()}
+  <main class="workspace">
+    <div class="tag">✦ BISCUIT PRODUCTION</div>
+    <div class="form-box">
+      <h2>${signup ? "Create your account" : "Welcome back"}</h2>
+      <p class="sub">${signup ? "Join the BiscuitBloxAI experience." : "Login to your BiscuitBloxAI account."}</p>
+      ${signup ? `
+        <label>Username</label>
+        <input placeholder="Choose a username" autocomplete="username">
+      ` : ""}
+      <label>Email Address</label>
+      <input type="email" placeholder="Enter your email" autocomplete="email">
+      <label>Password</label>
+      <input type="password" placeholder="Enter your password" autocomplete="${signup ? "new-password" : "current-password"}">
+      <button class="btn primary" onclick="alert('Account system will be connected with our backend later.')">
+        ${signup ? "Create Account →" : "Login →"}
+      </button>
+      <div class="switch">
+        ${signup ? `Already have an account? <a href="${BASE}/login" onclick="event.preventDefault();go('/login')">Login</a>` :
+        `New here? <a href="${BASE}/signup" onclick="event.preventDefault();go('/signup')">Create an account</a>`}
+      </div>
+    </div>
+    <a class="back-link" href="${BASE}/" onclick="event.preventDefault();go('/')">← Back to Home</a>
+  </main>
+  ${footer()}`;
+}
+
+function chatPage(name) {
+  return `
+  ${header()}
+  <main class="workspace">
+    <div class="tag">✦ SAVED CHAT PREVIEW</div>
+    <h1>${escapeHTML(name)}</h1>
+    <p>This is a chat page preview. Chat history will be connected later.</p>
+    <button class="btn primary big-btn" onclick="go('/newchat')">＋ Start New Chat</button>
+    <a class="back-link" href="${BASE}/" onclick="event.preventDefault();go('/')">← Back to Home</a>
+  </main>
+  ${footer()}`;
+}
+
+function escapeHTML(value) {
+  return value.replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
+}
+
+function sendMessage(event) {
+  event.preventDefault();
+  const input = document.getElementById("chatInput");
+  const messages = document.getElementById("messages");
+  const value = input.value.trim();
+  if (!value) return;
+
+  const message = document.createElement("div");
+  message.className = "message user";
+  message.textContent = value;
+  messages.appendChild(message);
+  input.value = "";
+  messages.scrollTop = messages.scrollHeight;
+}
+
+function render() {
+  const path = decodeURIComponent(location.pathname)
+    .replace(BASE, "")
+    .replace(/\/+$/, "") || "/";
+
+  if (path === "/") app.innerHTML = home();
+  else if (path === "/newchat") app.innerHTML = newChat();
+  else if (path === "/login") app.innerHTML = authPage(false);
+  else if (path === "/signup" || path === "/singup") app.innerHTML = authPage(true);
+  else app.innerHTML = chatPage(path.slice(1) || "New Chat");
+}
+
+window.addEventListener("popstate", render);
+render();
+</script>
+</body>
+</html>
